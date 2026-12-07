@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local MoQ-Lite Publisher</title>
+  
+<!-- Update your script tag to use the unversioned or updated path -->
+<script type="module">
+  import "./moq-publish-element.bundle.js";
+</script>
+
+
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 2rem;
+      background: #121212;
+      color: #e0e0e0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    video {
+      width: 100%;
+      border-radius: 8px;
+      background: #000;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>MoQ-Lite Local Publisher</h1>
+    <p>Streaming via WebTransport to your local relay.</p>
+
+	<moq-publish url="http://localhost:4443"  name="room/local-dev.hang"  source="camera" audio video controls>
+	  <video muted autoplay playsinline></video>
+	</moq-publish>
+
+  </div>
+
+  <script>
+    const publisher = document.querySelector('moq-publish');
+
+    publisher.addEventListener('connect', () => {
+      console.log('Successfully connected to the moq-lite relay!');
+    });
+
+    publisher.addEventListener('error', (event) => {
+      console.error('MoQ Stream Error:', event.detail);
+    });
+  </script>
+</body>
+</html>

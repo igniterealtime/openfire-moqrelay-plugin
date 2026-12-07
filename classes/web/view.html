@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local MoQ-Lite Subscriber</title>
+  
+  <!-- Corrected: Import the official @moq/watch element -->
+  <script type="module">
+    import "./moq-watch-element.bundle.js";
+  </script>
+
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 2rem;
+      background: #121212;
+      color: #e0e0e0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    /* @moq/watch targets a canvas to draw decoded WebCodecs frames */
+    canvas {
+      width: 100%;
+      border-radius: 8px;
+      background: #000;
+      margin-top: 10px;
+      aspect-ratio: 16 / 9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>MoQ-Lite Local Subscriber</h1>
+    <p>Subscribing to the WebTransport stream from your local relay.</p>
+
+    <!-- 
+      Use <moq-watch>. 
+      - url: must match your local relay (e.g., https://localhost:4443)
+      - name: must match the path/broadcast name used by your publisher
+    -->
+    <moq-watch 
+      url="http://localhost:4443" name="room/local-dev.hang">
+      
+      <!-- The element renders the high-performance video here -->
+      <canvas></canvas>
+      
+    </moq-watch>
+  </div>
+
+  <script>
+    const watcher = document.querySelector('moq-watch');
+
+    watcher.addEventListener('connect', () => {
+      console.log('Successfully subscribed to MoQ stream!');
+    });
+
+    watcher.addEventListener('error', (event) => {
+      console.error('MoQ Subscription Error:', event.detail);
+    });
+  </script>
+</body>
+</html>

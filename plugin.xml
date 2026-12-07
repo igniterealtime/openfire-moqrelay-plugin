@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<plugin>
+    <class>org.igniterealtime.openfire.plugins.moqrelay.MoQRelayPlugin</class>
+    <name>${project.name}</name>
+    <description>${project.description}</description>
+    <version>${project.version}</version>
+    <licenseType>Apache 2.0</licenseType>    
+    <date>2026-12-13</date>
+    <minServerVersion>5.0.0</minServerVersion>
+    <author>Ignite Realtime</author>
+
+    <csrfProtectionEnabled>true</csrfProtectionEnabled>
+
+    <adminconsole>
+        <tab id="sidebar-media-services">                                                                            
+			<item id="moqrelay-config" name="${admin.sidebar.moqrelay.config.name}" url="config.jsp" description="${admin.sidebar.moqrelay.config.description}"/>
+        </tab>
+
+    </adminconsole>
+
+</plugin>
